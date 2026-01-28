@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>DataViz Project Doha</title>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Trends & Salary Insights 2023</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="aurora-bg"></div>
+
+    <div class="app-container">
+        
+        <header class="main-header glass-panel">
+            <div class="header-left">
+                <div class="logo-circle"><i class="fa-solid fa-layer-group"></i></div>
+                <div>
+                    <h1> visualisation d’un jeu de données issu de
+stackOverflow <span class="gradient-text">2023</span></h1>
+                    <p>Par Doha Slith & Mouataz Lfarh</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div id="status-indicator" class="status-pill"><span class="dot"></span> Chargement...</div>
+                <button class="glass-btn" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> Rapport PDF</button>
+            </div>
+        </header>
+
+        <section class="dashboard-group glass-panel">
+            <div class="group-header">
+                <h2>1.  Analyse Financière : Impact de l'Expérience & du Diplôme</h2>
+                <div class="filters-bar">
+                    <div class="filter-item">
+                        <label><i class="fa-solid fa-earth-americas"></i> Zone Géographique</label>
+                        <select id="g1-continent">
+                            <option value="all">Monde entier</option>
+                            <option value="Europe">Europe</option>
+                            <option value="NorthAmerica">Amérique du Nord</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label><i class="fa-solid fa-location-dot"></i> Pays Cible</label>
+                        <select id="g1-country" disabled>
+                            <option value="all">Tous les pays</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-row">
+                <div class="chart-card">
+                    <h3> Courbe des salaires par années d'expérience(€)</h3>
+                    <div class="chart-wrapper"><canvas id="chart-salary-exp"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <h3> Rémunération moyenne par niveau d'études (€)</h3>
+                    <div class="chart-wrapper"><canvas id="chart-education"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-group glass-panel">
+            <div class="group-header">
+                <h2>2.  Valorisation des Compétences Tech (Cloud & Web)</h2>
+                <div class="filters-bar">
+                    <div class="filter-item">
+                        <label><i class="fa-solid fa-briefcase"></i> Niveau d'expertise</label>
+                        <select id="g2-exp">
+                            <option value="all">Tous niveaux</option>
+                            <option value="Junior">Junior (0-2 ans)</option>
+                            <option value="Mid">Intermédiaire (3-5 ans)</option>
+                            <option value="Senior">Senior (6-10 ans)</option>
+                            <option value="Expert">Expert (11+ ans)</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label><i class="fa-solid fa-earth-americas"></i> Zone Géographique</label>
+                        <select id="g2-continent">
+                            <option value="all">Monde entier</option>
+                            <option value="Europe">Europe</option>
+                            <option value="NorthAmerica">Amérique du Nord</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label><i class="fa-solid fa-location-dot"></i> Pays Cible</label>
+                        <select id="g2-country" disabled>
+                            <option value="all">Tous les pays</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-row">
+                <div class="chart-card">
+                    <h3> Salaire moyen par Solution Cloud (€)</h3>
+                    <div class="chart-wrapper"><canvas id="chart-cloud"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <h3> Salaire moyen par Framework Web (€)</h3>
+                    <div class="chart-wrapper"><canvas id="chart-frameworks"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-group glass-panel">
+            <div class="group-header">
+                <h2>3.  Écosystème Tech & Outils Collaboratifs</h2>
+                <div class="filters-bar">
+                    <div class="filter-item">
+                        <label><i class="fa-solid fa-code"></i> Profil Métier (DevType)</label>
+                        <select id="g3-devtype">
+                            <option value="all">Tous profils confondus</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label><i class="fa-solid fa-earth-americas"></i> Zone Géographique</label>
+                        <select id="g3-continent">
+                            <option value="all">Monde entier</option>
+                            <option value="Europe">Europe</option>
+                            <option value="NorthAmerica">Amérique du Nord</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label><i class="fa-solid fa-list-ol"></i> Affichage (Top N)</label>
+                        <select id="g3-topn">
+                            <option value="5">Top 5</option>
+                            <option value="6">Top 6</option>
+                            <option value="7">Top 7</option>
+                            <option value="8">Top 8</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-row">
+                <div class="chart-card">
+                    <h3> Systèmes d'exploitation privilégiés</h3>
+                    <div class="chart-wrapper"><canvas id="chart-os"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <h3> Outils de communication plébiscités</h3>
+                    <div class="chart-wrapper"><canvas id="chart-comtools"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="main-footer glass-panel">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fa-solid fa-code-branch"></i>
+                    <span>DataViz Project</span>
+                </div>
+            
+                <div class="footer-copy">
+                    &copy; 2025 IUT Informatique-Projet R5.C04 &bull; Fait par Doha Slith & Mouataz Lfarh
+                </div>
+            </div>
+        </footer>
+
+    </div> 
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,392 @@
+:root {
+    --font-main: 'Outfit', sans-serif;
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --primary: #4f46e5;
+    --text-dark: #1e1b4b;
+    --gradient-1: #c084fc;
+    --gradient-2: #6366f1;
+    --gradient-3: #38bdf8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-dark);
+    background: #eef2ff;
+    min-height: 100vh;
+}
+
+/* Background Animé */
+.aurora-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+}
+.orb {
+    position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.6;
+    animation: float 10s infinite ease-in-out;
+}
+.orb-1 { width: 50vw; height: 50vw; background: var(--gradient-1); top: -10%; left: -10%; }
+.orb-2 { width: 40vw; height: 40vw; background: var(--gradient-3); bottom: -10%; right: -10%; }
+.orb-3 { width: 30vw; height: 30vw; background: var(--gradient-2); top: 40%; left: 40%; }
+@keyframes float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(20px, -20px); } }
+
+/* Layout Global */
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Glass Effect */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+}
+
+/* Header */
+.main-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 30px; margin-bottom: 30px;
+}
+.header-left { display: flex; align-items: center; gap: 15px; }
+.logo-circle {
+    width: 45px; height: 45px; background: linear-gradient(135deg, var(--primary), var(--gradient-1));
+    color: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+}
+.header-left h1 { font-size: 1.5rem; font-weight: 700; }
+.gradient-text { background: linear-gradient(to right, var(--primary), var(--gradient-1)); -webkit-background-clip: text; color: transparent; }
+.header-left p { font-size: 0.8rem; color: #64748b; }
+
+.status-pill {
+    padding: 8px 16px; background: rgba(255,255,255,0.8); border-radius: 50px;
+    font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 8px;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #ccc; }
+
+.glass-btn {
+    margin-left: 10px; padding: 8px 16px; border: none; border-radius: 10px;
+    background: white; cursor: pointer; font-weight: 600; color: var(--primary);
+}
+
+/* Sections (Groupes) */
+.dashboard-group {
+    margin-bottom: 30px;
+    padding: 25px;
+}
+
+.group-header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    margin-bottom: 20px; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 15px;
+    gap: 15px;
+}
+.group-header h2 { font-size: 1.2rem; color: var(--text-dark); }
+
+/* Barre de filtres horizontale */
+.filters-bar {
+    display: flex; flex-wrap: wrap; gap: 20px;
+}
+.filter-item {
+    display: flex; flex-direction: column; gap: 5px;
+}
+.filter-item label { font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+.filter-item select {
+    padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.1);
+    background: rgba(255,255,255,0.8); font-family: inherit; font-size: 0.9rem;
+    min-width: 150px; cursor: pointer; outline: none;
+}
+
+/* Grille de Graphiques */
+.charts-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 20px;
+}
+.chart-card {
+    background: rgba(255,255,255,0.5); border-radius: 16px; padding: 20px;
+    border: 1px solid rgba(255,255,255,0.6);
+}
+.chart-card h3 { font-size: 1rem; margin-bottom: 15px; text-align: center; color: #334155; }
+.chart-wrapper { position: relative; height: 300px; }
+
+/* Impression */
+@media print {
+    .filters-bar, .aurora-bg, .header-right { display: none !important; }
+    .glass-panel { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+    .charts-row { display: block; }
+    .chart-card { break-inside: avoid; page-break-inside: avoid; border: none; }
+}
+/* --- 1. CONFIGURATION --- */
+:root {
+    --font-main: 'Outfit', sans-serif;
+    --primary: #4f46e5;
+    --secondary: #ec4899;
+    --text-dark: #0f172a;
+    --text-grey: #64748b;
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.8);
+    --glass-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-dark);
+    background: #f8fafc;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- 2. BACKGROUND ANIMÉ --- */
+.aurora-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+    background: radial-gradient(circle at top left, #e0e7ff, transparent 40%),
+                radial-gradient(circle at bottom right, #fce7f3, transparent 40%);
+}
+.orb {
+    position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.5;
+    animation: float 15s infinite ease-in-out;
+}
+.orb-1 { width: 60vw; height: 60vw; background: #c7d2fe; top: -20%; left: -10%; }
+.orb-2 { width: 50vw; height: 50vw; background: #fbcfe8; bottom: -10%; right: -10%; animation-delay: -3s; }
+.orb-3 { width: 40vw; height: 40vw; background: #bae6fd; top: 40%; left: 30%; animation-delay: -7s; }
+@keyframes float { 
+    0%, 100% { transform: translate(0, 0) scale(1); } 
+    50% { transform: translate(30px, -30px) scale(1.05); } 
+}
+
+/* --- 3. LAYOUT --- */
+.app-container { max-width: 1280px; margin: 0 auto; padding: 40px 20px; }
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: var(--glass-shadow);
+    transition: transform 0.3s ease;
+}
+
+/* --- 4. HEADER --- */
+.main-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 30px; margin-bottom: 50px;
+}
+.logo-circle {
+    width: 52px; height: 52px; 
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white; border-radius: 16px; 
+    display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+}
+.header-left { display: flex; align-items: center; gap: 15px; }
+.header-left h1 { font-size: 1.8rem; font-weight: 800; margin-bottom: 2px; }
+.gradient-text { 
+    background: linear-gradient(to right, var(--primary), var(--secondary)); 
+    -webkit-background-clip: text; color: transparent; 
+}
+.header-left p { font-size: 0.9rem; color: var(--text-grey); font-weight: 500; }
+.header-right { display: flex; align-items: center; gap: 15px; }
+
+.status-pill {
+    padding: 8px 16px; background: white; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; gap: 8px;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #ccc; }
+
+.glass-btn {
+    padding: 10px 20px; border: none; border-radius: 12px;
+    background: var(--text-dark); color: white; cursor: pointer; font-weight: 600;
+    display: flex; align-items: center; gap: 8px; transition: all 0.2s;
+}
+.glass-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.3); }
+
+/* --- 5. SECTIONS --- */
+.dashboard-group { margin-bottom: 40px; padding: 30px; position: relative; overflow: hidden; }
+.dashboard-group::before {
+    content: ''; position: absolute; left: 0; top: 30px; bottom: 30px; width: 4px;
+    background: linear-gradient(to bottom, var(--primary), var(--secondary));
+    border-radius: 0 4px 4px 0;
+}
+.group-header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    margin-bottom: 25px; gap: 20px;
+}
+.group-header h2 { font-size: 1.3rem; font-weight: 700; color: var(--text-dark); }
+
+/* --- 6. FILTRES --- */
+.filters-bar { display: flex; flex-wrap: wrap; gap: 15px; }
+.filter-item { display: flex; flex-direction: column; gap: 6px; }
+.filter-item label { 
+    font-size: 0.7rem; font-weight: 700; color: var(--text-grey); text-transform: uppercase; 
+}
+.filter-item select {
+    padding: 10px 15px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.08);
+    background-color: #fff; font-family: inherit; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; outline: none; min-width: 160px;
+    transition: all 0.2s;
+}
+.filter-item select:hover { border-color: var(--primary); }
+
+/* --- 7. GRAPHIQUES --- */
+.charts-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 25px; }
+.chart-card {
+    background: rgba(255,255,255,0.6); border-radius: 20px; padding: 25px;
+    border: 1px solid white; transition: transform 0.3s;
+}
+.chart-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.05); }
+.chart-card h3 { 
+    font-size: 1rem; margin-bottom: 20px; color: var(--text-dark); font-weight: 600; text-align: center;
+}
+.chart-wrapper { position: relative; height: 320px; width: 100%; }
+
+/* --- 8. FOOTER --- */
+.main-footer {
+    margin-top: 50px; padding: 25px 40px; text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+.footer-content {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+}
+.footer-logo {
+    font-weight: 700; font-size: 1.1rem; color: var(--text-dark); display: flex; align-items: center; gap: 10px;
+}
+.footer-logo i { color: var(--primary); font-size: 1.2rem; }
+.footer-links { display: flex; gap: 25px; }
+.footer-links a {
+    text-decoration: none; color: #64748b; font-weight: 500; font-size: 0.9rem;
+    transition: all 0.3s ease; display: flex; align-items: center; gap: 6px;
+}
+.footer-links a:hover { color: var(--primary); transform: translateY(-2px); }
+.footer-copy { font-size: 0.85rem; color: #94a3b8; }
+
+/* IMPRESSION */
+@media print {
+    .filters-bar, .aurora-bg, .header-right, .main-footer { display: none !important; }
+    .glass-panel { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; background: white; }
+    .charts-row { display: block; }
+    .chart-card { break-inside: avoid; page-break-inside: avoid; border: none; margin-bottom: 20px; }
+    body { background: white; }
+    .dashboard-group { padding: 0; margin-bottom: 40px; }
+}
+/* --- 9. RESPONSIVE DESIGN (MOBILE & TABLETTE) --- */
+
+/* Pour les écrans de moins de 1024px (Tablettes / Petits Laptops) */
+@media (max-width: 1024px) {
+    .charts-row {
+        /* On passe à 1 seule colonne si l'écran est un peu étroit */
+        grid-template-columns: 1fr; 
+    }
+}
+
+/* Pour les écrans de moins de 768px (Mobiles) */
+@media (max-width: 768px) {
+    
+    /* 1. Ajustement du Conteneur Global */
+    .app-container {
+        padding: 15px; /* Moins de marge sur les côtés */
+    }
+
+    /* 2. En-tête (Header) qui s'empile */
+    .main-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .header-left {
+        flex-direction: column;
+    }
+
+    .header-right {
+        width: 100%;
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    .glass-btn {
+        margin-left: 0;
+        width: 100%; /* Bouton pleine largeur */
+        justify-content: center;
+    }
+
+    /* 3. Filtres qui s'empilent verticalement */
+    .filters-bar {
+        flex-direction: column;
+        align-items: stretch; /* Les filtres prennent toute la largeur */
+    }
+
+    .filter-item select {
+        width: 100%; /* Menu déroulant large pour être facile à toucher */
+        min-width: unset;
+    }
+
+    /* 4. Titres de sections */
+    .group-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .group-header h2 {
+        font-size: 1.1rem;
+    }
+
+    /* 5. Graphiques */
+    .charts-row {
+        grid-template-columns: 1fr; /* Une seule colonne force */
+        gap: 20px;
+    }
+
+    .chart-wrapper {
+        height: 250px; /* Un peu moins haut sur mobile */
+    }
+
+   /* --- 8. FOOTER --- */
+.main-footer {
+    margin-top: 50px; padding: 25px 40px; text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+.footer-content {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+}
+.footer-logo {
+    font-weight: 700; font-size: 1.1rem; color: var(--text-dark); display: flex; align-items: center; gap: 10px;
+}
+.footer-logo i { color: var(--primary); font-size: 1.2rem; }
+.footer-links { display: flex; gap: 25px; }
+.footer-links a {
+    text-decoration: none; color: #64748b; font-weight: 500; font-size: 0.9rem;
+    transition: all 0.3s ease; display: flex; align-items: center; gap: 6px;
+}
+.footer-links a:hover { color: var(--primary); transform: translateY(-2px); }
+.footer-copy { font-size: 0.85rem; color: #94a3b8; }
+
+/* IMPRESSION */
+@media print {
+    .filters-bar, .aurora-bg, .header-right, .main-footer { display: none !important; }
+    .glass-panel { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; background: white; }
+    .charts-row { display: block; }
+    .chart-card { break-inside: avoid; page-break-inside: avoid; border: none; margin-bottom: 20px; }
+    body { background: white; }
+    .dashboard-group { padding: 0; margin-bottom: 40px; }
+}
+
+/* --- 9. MOBILE SPECIFIQUE (Correctif final) --- */
+@media (max-width: 768px) {
+    .app-container { padding: 10px; overflow-x: hidden; }
+    
+    .main-header { flex-direction: column; text-align: center; gap: 20px; padding: 20px; }
+    .header-left, .header-right { flex-direction: column; width: 100%; }
+    .glass-btn { margin-left: 0; width: 100%; justify-content: center; }
+
+    .group-header { flex-direction: column; align-items: stretch; gap: 15px; }
+    .filters-bar { flex-direction: column; width: 100%; }
+    .filter-item select { width: 100% !important; min-width: 0 !important; }
+
+    .chart-wrapper { height: 250px; }
+    
+    .footer-content, .footer-links { flex-direction: column; text-align: center; }
+}
